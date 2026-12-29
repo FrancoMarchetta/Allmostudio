@@ -1,6 +1,6 @@
 # Allmost Studio — modern website
 
-Modernización en inglés de [allmostudio.com](https://allmostudio.com/) (Berlin-Kreuzberg), hecha con **HTML, CSS y JavaScript vanilla**, sin frameworks ni dependencias.
+Modernización bilingüe (alemán e inglés) de [allmostudio.com](https://allmostudio.com/) (Berlin-Kreuzberg), hecha con **HTML, CSS y JavaScript vanilla**, sin frameworks ni dependencias.
 
 ## Cómo verla
 
@@ -14,11 +14,15 @@ python3 -m http.server 4173
 ## Estructura
 
 ```
-index.html                  Página principal (one-page)
-imprint.html                Aviso legal
-privacy.html                Política de privacidad
+index.html                  Página principal en alemán (one-page)
+imprint.html                Aviso legal en alemán
+privacy.html                Política de privacidad en alemán
+en/index.html               Página principal en inglés
+en/imprint.html             Aviso legal en inglés
+en/privacy.html             Política de privacidad en inglés
 styles.css                  Estilos, responsive, animaciones y fuentes embebidas
-script.js                   Menú móvil, scrollspy, tarifas, tabs, galería, reseñas y formulario
+script.js                   Interacciones en alemán (menú, tarifas, galería, formulario)
+en/script.js                Interacciones en inglés
 assets/
   images/                   Fotos y logos optimizados a WebP/PNG
   docs/                     Lista de equipamiento 2026 en PDF
@@ -47,9 +51,9 @@ No hay backend. Al enviar un formulario válido, el sitio arma el email y abre l
 
 ## Notas
 
-- Todo el contenido visible está en inglés; no se incluye la versión en alemán.
+- El sitio está disponible en alemán (raíz) e inglés (`en/`), con selector de idioma en la cabecera.
 - Las fuentes (Bricolage Grotesque + DM Sans) están embebidas en `styles.css`, así que la web funciona abriendo `index.html` directamente sin servidor. No carga cookies, analítica ni recursos de terceros.
 - El logo original de Allmost Studio está en `assets/images/allmost-logo.png` (cabecera y footer) y `assets/images/allmost-favicon.png` (favicon), tomados del sitio original.
 - El resto de las fotos, logos de clientes/marcas, textos base y el PDF también provienen del sitio original de Allmost Studio y se usan para recrear su propia web.
 - Los precios base son netos y se mantienen según la página de precios original (más 19 % IVA); ante dudas, confirmar valores con el estudio antes de publicar.
-- Los datos legales de `imprint.html` y `privacy.html` son una versión resumida en inglés; conviene que el estudio los revise antes de salir a producción.
+- Los datos legales de `imprint.html`/`privacy.html` y sus versiones en inglés son una versión resumida; conviene que el estudio los revise antes de salir a producción.

@@ -71,7 +71,7 @@
     const setUI = () => {
       if (!toggle) return;
       toggle.classList.toggle("is-paused", !autoplay);
-      toggle.setAttribute("aria-label", autoplay ? "Pause hero slideshow" : "Play hero slideshow");
+      toggle.setAttribute("aria-label", autoplay ? "Hero-Slideshow pausieren" : "Hero-Slideshow abspielen");
     };
 
     const goTo = (nextIndex) => {
@@ -161,7 +161,7 @@
     const setMenu = (open, returnFocus = false) => {
       const isOpen = Boolean(open);
       toggle.setAttribute("aria-expanded", String(isOpen));
-      toggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+      toggle.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
       menu.hidden = !isOpen;
       document.documentElement.classList.toggle("menu-open", isOpen);
       document.body.classList.toggle("menu-open", isOpen);
@@ -276,8 +276,8 @@
     if (!buttons.length || !cells.length) return;
 
     const definitions = {
-      noncommercial: "For private shoots, editorial work and unpaid projects.",
-      commercial: "For paid client work, advertising, brand campaigns and commercial productions."
+      noncommercial: "Für private Shootings, Editorial-Arbeit und unbezahlte Projekte.",
+      commercial: "Für bezahlte Kundenaufträge, Werbung, Markenkampagnen und kommerzielle Produktionen."
     };
 
     buttons.forEach((button) => {
@@ -493,7 +493,7 @@
       if (status) {
         const index = Math.round(target / Math.max(1, stepSize()));
         const shown = Math.min(cards.length, Math.max(0, index) + 1);
-        status.textContent = "Showing review " + shown + " of " + cards.length;
+        status.textContent = "Bewertung " + shown + " von " + cards.length + " angezeigt";
       }
     };
 
@@ -584,12 +584,12 @@
     const setAutoplayUI = () => {
       if (toggle) {
         toggle.classList.toggle("is-paused", !autoplay);
-        toggle.setAttribute("aria-label", autoplay ? "Pause slideshow" : "Play slideshow");
+        toggle.setAttribute("aria-label", autoplay ? "Slideshow pausieren" : "Slideshow abspielen");
       }
-      if (toggleLabel) toggleLabel.textContent = autoplay ? "Pause" : "Play";
+      if (toggleLabel) toggleLabel.textContent = autoplay ? "Pause" : "Abspielen";
       if (autoNote) autoNote.textContent = autoplay
-        ? "Auto-play · " + seconds + " s per photo"
-        : "Paused · browse at your own pace";
+        ? "Auto-Play · " + seconds + " s pro Foto"
+        : "Pausiert · stöbere in deinem Tempo";
       if (caption) caption.setAttribute("aria-live", autoplay ? "off" : "polite");
     };
 
@@ -744,24 +744,24 @@
     const rules = {
       name: {
         el: $("#name"),
-        validate: (value) => (value.trim().length >= 2 ? "" : "Please tell us your name.")
+        validate: (value) => (value.trim().length >= 2 ? "" : "Bitte gib deinen Namen an.")
       },
       email: {
         el: $("#email"),
-        validate: (value) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim()) ? "" : "Please enter a valid email address.")
+        validate: (value) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim()) ? "" : "Bitte gib eine gültige E-Mail-Adresse ein.")
       },
       project: {
         el: $("#project"),
-        validate: (value) => (value ? "" : "Please choose a project type.")
+        validate: (value) => (value ? "" : "Bitte wähle eine Projektart.")
       },
       message: {
         el: $("#message"),
         validate: (value) =>
-          value.trim().length >= 10 ? "" : "Tell us a little more about your project (at least 10 characters)."
+          value.trim().length >= 10 ? "" : "Erzähl uns etwas mehr über dein Projekt (mindestens 10 Zeichen)."
       },
       privacy: {
         el: $("#privacy"),
-        validate: (_, el) => (el.checked ? "" : "Please accept the privacy policy so we can reply.")
+        validate: (_, el) => (el.checked ? "" : "Bitte akzeptiere die Datenschutzerklärung, damit wir antworten können.")
       }
     };
 
@@ -850,7 +850,7 @@
       const email = value("email");
       const phone = value("phone");
       const project = value("project");
-      const studio = value("studio-select") || "Not sure yet – help me choose";
+      const studio = value("studio-select") || "Noch unsicher – hilf mir bei der Wahl";
       const rawDate = value("date");
       const message = value("message");
 
@@ -859,33 +859,33 @@
         const parsed = new Date(rawDate + "T00:00:00");
         dateLabel = Number.isNaN(parsed.getTime())
           ? rawDate
-          : parsed.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+          : parsed.toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
       }
 
       const lines = [
-        "Hi Allmost Studio,",
+        "Hallo Allmost Studio,",
         "",
-        "I would like to enquire about a studio booking.",
+        "ich möchte gern eine Studio-Buchung anfragen.",
         "",
         "Name: " + name,
-        "Email: " + email,
-        phone ? "Phone: " + phone : null,
-        "Project type: " + project,
+        "E-Mail: " + email,
+        phone ? "Telefon: " + phone : null,
+        "Projektart: " + project,
         "Studio: " + studio,
-        dateLabel ? "Preferred date: " + dateLabel : null,
+        dateLabel ? "Wunschdatum: " + dateLabel : null,
         "",
-        "Project details:",
+        "Projektdetails:",
         message,
         "",
-        "Sent from the Allmost Studio website."
+        "Gesendet über die Website des Allmost Studio."
       ].filter((line) => line !== null);
 
-      const subject = "Studio enquiry – " + project + " – " + name;
+      const subject = "Studio-Anfrage – " + project + " – " + name;
       requestBody = lines.join("\r\n");
       const mailto = "mailto:info@allmostudio.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(requestBody);
 
       if (mailtoLink) mailtoLink.href = mailto;
-      if (copyButton) copyButton.textContent = "Copy request";
+      if (copyButton) copyButton.textContent = "Anfrage kopieren";
 
       if (status) {
         status.hidden = false;
@@ -909,9 +909,9 @@
         } catch (error) {
           copied = false;
         }
-        copyButton.textContent = copied ? "Copied!" : "Copy failed — please select the text manually";
+        copyButton.textContent = copied ? "Kopiert!" : "Kopieren fehlgeschlagen — bitte den Text manuell markieren";
         window.setTimeout(() => {
-          copyButton.textContent = "Copy request";
+          copyButton.textContent = "Anfrage kopieren";
         }, 2600);
       });
     }
